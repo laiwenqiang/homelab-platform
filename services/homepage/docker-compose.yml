@@ -1,0 +1,34 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.9.1
+    container_name: homepage
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      LOG_TARGETS: ${LOG_TARGETS:-stdout}
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:?set HOMEPAGE_ALLOWED_HOSTS before starting Homepage}
+      # Optional read-only widget credentials (referenced via {{HOMEPAGE_VAR_*}} in services.yaml)
+      HOMEPAGE_VAR_OPENWRT_USER: ${HOMEPAGE_VAR_OPENWRT_USER:-}
+      HOMEPAGE_VAR_OPENWRT_PASS: ${HOMEPAGE_VAR_OPENWRT_PASS:-}
+      HOMEPAGE_VAR_ADGUARD_USER: ${HOMEPAGE_VAR_ADGUARD_USER:-}
+      HOMEPAGE_VAR_ADGUARD_PASS: ${HOMEPAGE_VAR_ADGUARD_PASS:-}
+      HOMEPAGE_VAR_GRAFANA_USER: ${HOMEPAGE_VAR_GRAFANA_USER:-}
+      HOMEPAGE_VAR_GRAFANA_PASS: ${HOMEPAGE_VAR_GRAFANA_PASS:-}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config:ro
+      - homepage_logs:/app/config/logs
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - homepage
+
+networks:
+  homepage:
+    driver: bridge
+
+volumes:
+  homepage_logs:

@@ -1,0 +1,102 @@
+---
+# HomeLab services grouped by zone (synced with inventory/services.md & inventory/ips.md)
+# Reference: https://gethomepage.dev/configs/services/
+#
+# Security boundaries:
+# - Never configure server-side probes or widgets against mgmt (PVE / gateway) or ai zone.
+# - All optional widget credentials MUST be injected via {{HOMEPAGE_VAR_*}} from local .env.
+
+- 网络与基础设施 (Tools):
+    - OpenWrt:
+        icon: openwrt.svg
+        href: http://192.168.5.30
+        description: 实验软路由 / WRT LuCI 管理 (vm-openwrt-01 · 192.168.5.30)
+        siteMonitor: http://192.168.5.30
+        # Optional live widget (configure dedicated read-only RPCD user in .env):
+        # widget:
+        #   type: openwrt
+        #   url: http://192.168.5.30
+        #   username: "{{HOMEPAGE_VAR_OPENWRT_USER}}"
+        #   password: "{{HOMEPAGE_VAR_OPENWRT_PASS}}"
+
+    - AdGuard Home:
+        icon: adguard-home.svg
+        href: http://adguard.tools.home
+        description: 内网 DNS 解析与广告过滤 (lxc-adguard-01 · 192.168.5.21)
+        siteMonitor: http://192.168.5.21
+        # Optional live widget:
+        # widget:
+        #   type: adguard
+        #   url: http://192.168.5.21
+        #   username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+        #   password: "{{HOMEPAGE_VAR_ADGUARD_PASS}}"
+
+    - Nginx Proxy:
+        icon: nginx.svg
+        href: http://proxy.tools.home
+        description: 统一反向代理入口 (lxc-nginx-01 · 192.168.5.20)
+        siteMonitor: http://192.168.5.20
+
+    - Grafana:
+        icon: grafana.svg
+        href: http://grafana.tools.home
+        description: Prometheus 指标可视化面板 (lxc-monitor-01 · 192.168.5.22:3000)
+        siteMonitor: http://192.168.5.22:3000/api/health
+        # Optional live widget:
+        # widget:
+        #   type: grafana
+        #   url: http://192.168.5.22:3000
+        #   username: "{{HOMEPAGE_VAR_GRAFANA_USER}}"
+        #   password: "{{HOMEPAGE_VAR_GRAFANA_PASS}}"
+
+    - Prometheus:
+        icon: prometheus.svg
+        href: http://grafana.tools.home/explore
+        description: 时序指标采集 (lxc-monitor-01 · 内部 9090，通过 Grafana Explore 查询)
+
+- 日常工具 (Tools):
+    - TrendRadar:
+        icon: mdi-newspaper-variant-outline
+        href: http://trendradar.tools.home
+        description: 热点与新闻订阅 (lxc-trendradar-01 · 192.168.5.31)
+        siteMonitor: http://trendradar.tools.home
+
+    - LobeChat:
+        icon: lobe-chat.svg
+        href: http://lobechat.tools.home
+        description: 日常 AI 聊天助手 (lxc-lobechat-01 · 192.168.5.32)
+        siteMonitor: http://lobechat.tools.home
+
+    - FreshRSS:
+        icon: freshrss.svg
+        href: http://freshrss.tools.home
+        description: 自托管 RSS 订阅阅读器 (services/freshrss)
+        siteMonitor: http://freshrss.tools.home
+
+- 实验与 AI (Lab / AI):
+    - Argo CD:
+        icon: argo-cd.svg
+        href: http://argocd.lab.home
+        description: k3s GitOps 持续交付 (vm-k8s-01 · 192.168.5.50)
+        siteMonitor: http://argocd.lab.home
+
+    - Ollama:
+        icon: ollama.svg
+        href: http://llm.ai.home
+        description: 本地大模型服务，按需开机 (vm-model-01 · 192.168.5.80)
+
+    - OpenClaw:
+        icon: mdi-robot-outline
+        href: http://openclaw.ai.home
+        description: 隔离区可执行 AI Agent (vm-openclaw-01 · 192.168.5.81)
+
+- 管理平面 (仅管理终端可达):
+    - Proxmox VE:
+        icon: proxmox.svg
+        href: https://192.168.5.10:8006
+        description: PVE 宿主机管理台，仅 192.168.5.11 可达（不启用服务端探测）
+
+    - 主路由器:
+        icon: mdi-router-wireless
+        href: http://192.168.5.1
+        description: 默认网关路由器 BE7200 PRO+，仅内网访问（不启用服务端探测）

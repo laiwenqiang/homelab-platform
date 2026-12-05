@@ -1,0 +1,39 @@
+---
+# Bookmarks (indexed by Quick Launch)
+# Reference: https://gethomepage.dev/configs/bookmarks/
+
+- 仓库与文档:
+    - homelab-platform:
+        - abbr: HP
+          href: https://github.com/laiwenqiang/homelab-platform
+          description: 当前 HomeLab 基础设施与服务配置仓库
+    - Homepage Docs:
+        - abbr: HD
+          href: https://gethomepage.dev/
+          description: Homepage 官方配置与 Widget 文档
+    - Proxmox VE Docs:
+        - abbr: PV
+          href: https://pve.proxmox.com/pve-docs/
+          description: Proxmox VE 官方运维手册
+    - OpenWrt Docs:
+        - abbr: OW
+          href: https://openwrt.org/docs/start
+          description: OpenWrt 软路由与网络文档
+
+- 开发与云原生:
+    - GitHub:
+        - abbr: GH
+          href: https://github.com
+          description: 代码托管与 Issue / PR 管理
+    - Docker Hub:
+        - abbr: DH
+          href: https://hub.docker.com
+          description: 容器镜像仓库
+    - Grafana Dashboards:
+        - abbr: GD
+          href: https://grafana.com/grafana/dashboards/
+          description: 社区 Grafana 仪表盘库
+    - Kubernetes Docs:
+        - abbr: K8
+          href: https://kubernetes.io/docs/home/
+          description: Kubernetes 官方文档

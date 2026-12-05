@@ -1,0 +1,35 @@
+---
+# Homepage global settings
+# Reference: https://gethomepage.dev/configs/settings/
+
+title: HomeLab Hub
+language: zh-CN
+theme: dark
+color: slate
+headerStyle: boxedWidgets
+statusStyle: dot
+showStats: false
+useEqualHeights: true
+hideVersion: true
+target: _blank
+
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: false
+  showSearchSuggestions: false
+  hideVisitURL: false
+  provider: google
+
+layout:
+  网络与基础设施 (Tools):
+    style: row
+    columns: 3
+  日常工具 (Tools):
+    style: row
+    columns: 3
+  实验与 AI (Lab / AI):
+    style: row
+    columns: 3
+  管理平面 (仅管理终端可达):
+    style: row
+    columns: 2
