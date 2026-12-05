@@ -7,10 +7,10 @@
 # - All optional widget credentials MUST be injected via {{HOMEPAGE_VAR_*}} from local .env.
 
 - 网络与基础设施 (Tools):
-    - OpenWrt:
+    - OpenWrt (WRT):
         icon: openwrt.svg
         href: http://192.168.5.30
-        description: 实验软路由 / WRT LuCI 管理 (vm-openwrt-01 · 192.168.5.30)
+        description: 软路由 / LuCI 管理 (vm-openwrt-01 · 192.168.5.30)
         siteMonitor: http://192.168.5.30
         # Optional live widget (configure dedicated read-only RPCD user in .env):
         # widget:
@@ -22,7 +22,7 @@
     - AdGuard Home:
         icon: adguard-home.svg
         href: http://adguard.tools.home
-        description: 内网 DNS 解析与广告过滤 (lxc-adguard-01 · 192.168.5.21)
+        description: 内网 DNS 与广告过滤 (lxc-adguard-01 · 192.168.5.21)
         siteMonitor: http://192.168.5.21
         # Optional live widget:
         # widget:
@@ -39,9 +39,10 @@
 
     - Grafana:
         icon: grafana.svg
-        href: http://grafana.tools.home
-        description: Prometheus 指标可视化面板 (lxc-monitor-01 · 192.168.5.22:3000)
+        href: http://192.168.5.22:3000
+        description: 监控面板与指标可视化 (lxc-monitor-01 · 192.168.5.22)
         siteMonitor: http://192.168.5.22:3000/api/health
+        # 反代就绪后可将 href 改为 http://grafana.tools.home
         # Optional live widget:
         # widget:
         #   type: grafana
@@ -51,8 +52,13 @@
 
     - Prometheus:
         icon: prometheus.svg
-        href: http://grafana.tools.home/explore
-        description: 时序指标采集 (lxc-monitor-01 · 内部 9090，通过 Grafana Explore 查询)
+        href: http://192.168.5.22:3000/explore
+        description: 时序指标采集 (lxc-monitor-01 · Grafana Explore)
+
+    - Loki:
+        icon: loki.svg
+        href: http://192.168.5.22:3000/explore
+        description: 日志聚合系统 (lxc-logging-01 · 192.168.5.23)
 
 - 日常工具 (Tools):
     - TrendRadar:
@@ -81,7 +87,7 @@
         siteMonitor: http://argocd.lab.home
 
     - Ollama:
-        icon: ollama.svg
+        icon: si-ollama-#e2e8f0
         href: http://llm.ai.home
         description: 本地大模型服务，按需开机 (vm-model-01 · 192.168.5.80)
 

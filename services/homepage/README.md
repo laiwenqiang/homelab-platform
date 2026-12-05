@@ -2,7 +2,9 @@
 
 ## 目标
 
-在独立 LXC `lxc-homepage-01` 上运行 [Homepage](https://gethomepage.dev/)（`ghcr.io/gethomepage/homepage:v2.9.1`），将 HomeLab 各分区服务链接（OpenWrt、AdGuard Home、Grafana、TrendRadar、LobeChat、FreshRSS、Argo CD、PVE 等）、书签与在线状态聚合在一个可快速检索（Quick Launch）的统一入口页。
+在独立 LXC `lxc-homepage-01` 上运行 [Homepage](https://gethomepage.dev/)（`ghcr.io/gethomepage/homepage:v2.9.1`），将 HomeLab 各分区服务链接（OpenWrt、AdGuard Home、Nginx Proxy、Grafana、Prometheus、Loki、TrendRadar、LobeChat、FreshRSS、Argo CD、Ollama、OpenClaw、PVE、主路由器）、书签与在线状态聚合在一个可快速检索（Quick Launch）的统一入口页。
+
+![Homepage 渲染效果图](preview.png)
 
 - Host：`lxc-homepage-01`
 - IP：`192.168.5.24`
