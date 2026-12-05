@@ -39,6 +39,14 @@
     type: lxc
 
 - targets:
+    - 192.168.5.24:9100
+  labels:
+    instance: lxc-homepage-01
+    zone: tools
+    role: homepage
+    type: lxc
+
+- targets:
     - 192.168.5.30:9100
   labels:
     instance: vm-openwrt-01

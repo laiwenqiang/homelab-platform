@@ -76,6 +76,7 @@
 ### 3.3 统一入口（后续落地）
 - 统一反代入口（例如 `proxy.tools.home`）
 - 子域名：
+  - `home.tools.home`
   - `freshrss.tools.home`
   - `lobechat.tools.home`
   - `grafana.tools.home`
@@ -97,12 +98,13 @@
 | lxc-adguard-01 | LXC | tools | 192.168.5.21 | DNS/AdGuard | 1 | 512MB | 8GB |
 | lxc-monitor-01 | LXC | tools | 192.168.5.22 | Prometheus + Grafana | 2 | 2GB | 30GB |
 | lxc-logging-01 | LXC | tools | 192.168.5.23 | Loki | 2 | 2GB | 30GB |
+| lxc-homepage-01 | LXC | tools | 192.168.5.24 | 主页聚合入口（Homepage） | 1 | 512MB | 8GB |
 | lxc-trendradar-01 | LXC | tools | 192.168.5.31 | TrendRadar | 2 | 2GB | 30GB |
 | lxc-lobechat-01 | LXC | tools | 192.168.5.32 | LobeChat | 2 | 3GB | 20GB |
 | vm-k8s-01 | VM | lab | 192.168.5.50 | k3s 单节点（学习/GitOps） | 6 | 8GB | 100GB |
 | vm-openclaw-01 | VM | ai | 192.168.5.81 | OpenClaw（隔离） | 4 | 6GB | 80GB |
 
-> ★ 宿主机保留，不计入 Guest 分配。必选 RAM 合计 24GB，在 26GB 上限内。
+> ★ 宿主机保留，不计入 Guest 分配。必选 RAM 合计 24.5GB，在 26GB 上限内。
 
 ### 4.2 可选组件（按需部署）
 - **vm-openwrt-01（VM, tools, .30）**：实验路由，仅网络实验时创建
@@ -200,5 +202,6 @@
   - `docs/06-decisions/adr-0002-openclaw-isolation.md`
 - Runbooks：
   - `docs/05-runbooks/service-deploy-lxc.md`
+  - `docs/05-runbooks/homepage-deploy.md`
   - `docs/05-runbooks/monitoring-deploy.md`
   - `docs/05-runbooks/backup-restore-drill.md`

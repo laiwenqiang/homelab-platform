@@ -1,0 +1,26 @@
+---
+# Header info widgets
+# Reference: https://gethomepage.dev/widgets/
+
+- greeting:
+    text_size: xl
+    text: HomeLab 统一入口
+
+- datetime:
+    text_size: lg
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hourCycle: h23
+
+- search:
+    provider: google
+    focus: false
+    showSearchSuggestions: false
+    target: _blank
+
+- resources:
+    label: lxc-homepage-01
+    cpu: true
+    memory: true
+    uptime: true

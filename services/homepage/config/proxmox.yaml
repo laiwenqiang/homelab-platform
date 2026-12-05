@@ -1,0 +1,2 @@
+---
+# Proxmox API integration intentionally disabled (tools -> mgmt access is denied by policy)

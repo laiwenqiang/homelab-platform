@@ -1,0 +1,2 @@
+---
+# Docker integration intentionally disabled (no docker.sock mount on lxc-homepage-01)
