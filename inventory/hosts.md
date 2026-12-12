@@ -1,5 +1,18 @@
 # Hosts
 
+## 宿主机硬件配置（pve-01）
+
+- **机型**：Lenovo ThinkStation P3 Tiny
+- **CPU**：Intel Core i7-13700T（16C/24T，35W TDP）
+- **内存**：32GB RAM
+- **存储**：1TB NVMe SSD
+- **显卡**：
+
+| 类型 | 型号 | PCI 地址 | 当前内核驱动 | 状态说明 |
+|---|---|---|---|---|
+| 独立显卡 | NVIDIA T1000 8GB (`TU117GL`) | `01:00.0` | `nouveau` | 未安装 NVIDIA 官方专有驱动，未绑定 `vfio-pci` 直通 |
+| 集成核显 | Intel UHD Graphics 770 (`Raptor Lake-S GT1`) | `00:02.0` | `i915` | 宿主机默认核显，DRM 渲染节点就绪（`/dev/dri/renderD128`、`/dev/dri/renderD129`） |
+
 ## 相关组件（v1 基线）
 
 | Name | Type | Purpose | Network | IP | vCPU | RAM | Disk |

@@ -3,6 +3,7 @@
 ## 硬件说明
 - 机器型号:Lenovo Thinkstation P3 tiny
 - 详细配置:i7-13700T (16C/24T, 35W TDP) + 32GB RAM + 1TB SSD
+- 显卡配置:NVIDIA T1000 8GB（独显，PCI `01:00.0`）+ Intel UHD Graphics 770（核显，PCI `00:02.0`）
 
 ## 你在搭什么
 把家庭实验环境按“小公司生产环境”方式组织：
