@@ -1,7 +1,7 @@
 # 架构（docs/01-architecture.md）
 
 > 目标：把 homelab 按“小公司生产环境”的方式组织，让系统**可复现、可隔离、可恢复、可迭代**。  
-> 基座：单机 PVE（Lenovo P3 Tiny：i7-13700T / 32GB RAM / 1TB NVMe）。  
+> 基座：单机 PVE（Lenovo P3 Tiny：i7-13700T / 32GB RAM / 1TB NVMe / NVIDIA T1000 8GB + Intel UHD 770）。  
 > 日常工具：TrendRadar（Compose）、LobeChat（LXC）。
 > 学习栈：K8s（k3s）+ GitOps + 可观测。  
 > 高风险 AI：OpenClaw 独立 VM 隔离。
