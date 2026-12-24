@@ -9,7 +9,7 @@
 - Host：`lxc-homepage-01`
 - IP：`192.168.5.24`
 - Zone：`tools`
-- URL：`home.tools.home`
+- URL：`https://home.0xlion.com`（legacy：`home.tools.home`）
 - Deploy：Docker Compose
 
 ## 部署
@@ -25,22 +25,23 @@
    chmod 600 .env
    ```
 3. 在 `.env` 中确认 `HOMEPAGE_ALLOWED_HOSTS`：
-   - 仅内网访问：`home.tools.home,192.168.5.24:3000`
-   - 如通过内网穿透对外暴露 Homepage，追加公网域名（逗号分隔、无空格），并**务必在入口层配置前置鉴权**。
+   - 默认内网与 HTTPS 反代访问：`home.tools.home,192.168.5.24:3000,home.0xlion.com`
+   - 如通过其他内网穿透域名对外暴露 Homepage，追加公网域名（逗号分隔、无空格），并**务必在入口层配置前置鉴权**。
 4. 校验并启动服务：
    ```bash
    docker compose config
    docker compose up -d
    ```
 5. 接入反代：
-   - `home.tools.home -> http://192.168.5.24:3000`
+   - `https://home.0xlion.com -> http://192.168.5.24:3000`
+   - `http://home.tools.home -> http://192.168.5.24:3000`（legacy 内网兼容）
 
 ## 验证
 
 - `docker compose ps`（确认 `homepage` 状态为 `healthy`）
 - `docker compose logs --tail=100 homepage`
 - `curl -fsS http://127.0.0.1:3000/api/healthcheck`
-- 浏览器访问 `http://192.168.5.24:3000` 或 `http://home.tools.home`
+- 浏览器访问 `https://home.0xlion.com`、`http://home.tools.home` 或 `http://192.168.5.24:3000`
 - 在页面直接键入关键字（如 `WRT`、`Grafana`、`DNS`）验证 Quick Launch 实时检索
 
 ## 配置与状态

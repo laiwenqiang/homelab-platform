@@ -9,7 +9,7 @@
 - 网络与基础设施 (Tools):
     - OpenWrt (WRT):
         icon: openwrt.svg
-        href: http://192.168.5.30
+        href: https://wrt.home.0xlion.com
         description: 软路由 / LuCI 管理 (vm-openwrt-01 · 192.168.5.30)
         siteMonitor: http://192.168.5.30
         # Optional live widget (configure dedicated read-only RPCD user in .env):
@@ -21,7 +21,7 @@
 
     - AdGuard Home:
         icon: adguard-home.svg
-        href: http://adguard.tools.home
+        href: https://adguard.home.0xlion.com
         description: 内网 DNS 与广告过滤 (lxc-adguard-01 · 192.168.5.26)
         siteMonitor: http://192.168.5.26
         # Optional live widget:
@@ -52,7 +52,7 @@
 
     - Prometheus:
         icon: prometheus.svg
-        href: http://192.168.5.22:3000/explore
+        href: https://grafana.home.0xlion.com/explore
         description: 时序指标采集 (lxc-monitor-01 · Grafana Explore)
 
     - Loki:
