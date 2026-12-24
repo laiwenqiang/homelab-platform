@@ -16,9 +16,9 @@ HomeLab 已规划统一的内部服务与域名入口（`tools` 区反代 `lxc-n
 
 在 `tools` 区部署一台专用的轻量非特权 Debian LXC `lxc-tailscale-01`（`192.168.5.25`，1 vCPU / 256MB RAM / 4GB Disk），通过 `systemd` 运行官方 Tailscale 客户端，作为 **Tailscale Subnet Router** 实现私有外网接入：
 
-1. **仅通告最小 `/32` 主机路由**：只通告 `192.168.5.20/32`（`lxc-nginx-01` Caddy 反向代理）与 `192.168.5.21/32`（`lxc-adguard-01` AdGuard Home DNS），严禁通告 `192.168.5.0/24` 整网段，并显式指定 `--advertise-tags=tag:homelab-gateway --accept-dns=false`。
+1. **仅通告最小 `/32` 主机路由**：只通告 `192.168.5.26/32`（`lxc-nginx-01` Caddy 反向代理）与 `192.168.5.21/32`（`lxc-adguard-01` AdGuard Home DNS），严禁通告 `192.168.5.0/24` 整网段，并显式指定 `--advertise-tags=tag:homelab-gateway --accept-dns=false`。
 2. **Split DNS 精准解析**：在 Tailscale Admin Console 配置 Split DNS，仅将 `tools.home` 域名解析指向 `192.168.5.21`，不接管客户端的公网全局 DNS。
-3. **最小权限 ACL 控制**：通过 `services/tailscale/policy.example.hujson` 定义默认拒绝策略，仅允许 `autogroup:admin` 访问 `192.168.5.20:80,443` 与 `192.168.5.21:53`；显式排除 `192.168.5.10`（`mgmt`）与 `192.168.5.80-89`（`ai`）及所有后端直连端口。
+3. **最小权限 ACL 控制**：通过 `services/tailscale/policy.example.hujson` 定义默认拒绝策略，仅允许 `autogroup:admin` 访问 `192.168.5.26:80,443` 与 `192.168.5.21:53`；显式排除 `192.168.5.10`（`mgmt`）与 `192.168.5.80-89`（`ai`）及所有后端直连端口。
 4. **独立 LXC 边界与高可用**：严禁在 `pve-01` 宿主机安装 Tailscale；为带 Tag 的网关节点关闭 Key Expiry，防止密钥过期断连。
 
 ## Consequences

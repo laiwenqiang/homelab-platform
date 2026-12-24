@@ -18,7 +18,7 @@
 | Name | Type | Purpose | Network | IP | vCPU | RAM | Disk |
 |---|---|---|---|---|---:|---:|---:|
 | pve-01 | bare-metal | 宿主机（Hypervisor） | mgmt | 192.168.5.10 | 2★ | 4GB★ | — |
-| lxc-nginx-01 | LXC | 反向代理（Nginx/Caddy） | tools | 192.168.5.20 | 1 | 512MB | 8GB |
+| lxc-nginx-01 | LXC | 反向代理（Nginx/Caddy） | tools | 192.168.5.26 | 1 | 512MB | 8GB |
 | lxc-adguard-01 | LXC | DNS / AdGuard | tools | 192.168.5.21 | 1 | 512MB | 8GB |
 | lxc-monitor-01 | LXC | Prometheus + Grafana | tools | 192.168.5.22 | 2 | 2GB | 30GB |
 | lxc-logging-01 | LXC | Loki | tools | 192.168.5.23 | 2 | 2GB | 30GB |

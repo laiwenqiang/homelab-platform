@@ -8,15 +8,15 @@
 
 | 组件 | Host | IP | Zone | 部署方式 | 角色 |
 |---|---|---|---|---|---|
-| 反向代理 | `lxc-nginx-01` | `192.168.5.20` | `tools` | Docker Compose（Caddy） | 统一 HTTP/HTTPS 反代入口（`*.tools.home`） |
-| 内网 DNS | `lxc-adguard-01` | `192.168.5.21` | `tools` | Docker Compose（AdGuard Home） | 内网域名重写（`*.tools.home -> 192.168.5.20`） |
+| 反向代理 | `lxc-nginx-01` | `192.168.5.26` | `tools` | Docker Compose（Caddy） | 统一 HTTP/HTTPS 反代入口（`*.tools.home`） |
+| 内网 DNS | `lxc-adguard-01` | `192.168.5.21` | `tools` | Docker Compose（AdGuard Home） | 内网域名重写（`*.tools.home -> 192.168.5.26`） |
 | 外网网关 | `lxc-tailscale-01` | `192.168.5.25` | `tools` | `systemd`（官方 Tailscale） | Subnet Router + Split DNS 私有外网接入 |
 | 首个验证业务 | `lxc-monitor-01` | `192.168.5.22` | `tools` | Docker Compose（已上线） | Grafana 目标后端 `http://192.168.5.22:3000` |
 
 本次包含：
 
 - `lxc-nginx-01`、`lxc-adguard-01`、`lxc-tailscale-01` 的部署与自启动验证
-- Grafana 域名反代映射：`grafana.tools.home -> 192.168.5.20 -> http://192.168.5.22:3000`
+- Grafana 域名反代映射：`grafana.tools.home -> 192.168.5.26 -> http://192.168.5.22:3000`
 - Tailscale 最小权限 ACL、`/32` 路由通告与 `tools.home` Split DNS 配置
 - 三台新 LXC 接入 `prometheus-node-exporter` 监控（`up=1`）
 - 外网（4G/5G）业务可达性与 `mgmt` / `ai` 隔离验证
@@ -28,8 +28,8 @@
 开始部署前必须确认以下安全边界：
 
 1. **宿主机零业务**：严禁在 `pve-01`（`192.168.5.10`）宿主机安装 Caddy、AdGuard Home 或 Tailscale。
-2. **最小路由暴露**：`lxc-tailscale-01` 仅通告 `192.168.5.20/32` 与 `192.168.5.21/32` 两条主机路由，严禁通告 `192.168.5.0/24` 整网段。
-3. **默认拒绝 ACL**：Tailscale ACL 必须显式配置默认拒绝策略，仅放行 `autogroup:admin` 访问 `192.168.5.20:80,443` 和 `192.168.5.21:53`；严禁包含 `192.168.5.10`（`mgmt`）与 `192.168.5.80-89`（`ai`）。
+2. **最小路由暴露**：`lxc-tailscale-01` 仅通告 `192.168.5.26/32` 与 `192.168.5.21/32` 两条主机路由，严禁通告 `192.168.5.0/24` 整网段。
+3. **默认拒绝 ACL**：Tailscale ACL 必须显式配置默认拒绝策略，仅放行 `autogroup:admin` 访问 `192.168.5.26:80,443` 和 `192.168.5.21:53`；严禁包含 `192.168.5.10`（`mgmt`）与 `192.168.5.80-89`（`ai`）。
 4. **网关高可用与防公网暴露**：`lxc-tailscale-01` 必须绑定 `tag:homelab-gateway` 并关闭 **Key Expiry**；严禁对内网服务开启 **Tailscale Funnel**。
 5. **凭据不入库**：AdGuard 初始化密码、本机 `.env` 与 Tailscale Auth Key 严禁提交 Git。
 
@@ -41,7 +41,7 @@
 
 | Host | IP | 规格（vCPU / RAM / Disk） | 特性要求 |
 |---|---|---|---|
-| `lxc-nginx-01` | `192.168.5.20/24` | 1 vCPU / 512MB RAM / 8GB Disk | `nesting=1`，已安装 Docker & Compose plugin |
+| `lxc-nginx-01` | `192.168.5.26/24` | 1 vCPU / 512MB RAM / 8GB Disk | `nesting=1`，已安装 Docker & Compose plugin |
 | `lxc-adguard-01` | `192.168.5.21/24` | 1 vCPU / 512MB RAM / 8GB Disk | `nesting=1`，已安装 Docker & Compose plugin |
 | `lxc-tailscale-01` | `192.168.5.25/24` | 1 vCPU / 256MB RAM / 4GB Disk | 宿主机放行 `/dev/net/tun`（无需 Docker） |
 
@@ -91,7 +91,7 @@ docker compose version
 
 ### 1. 在 `lxc-nginx-01` 部署 Caddy 反代
 
-登录 `lxc-nginx-01`（`192.168.5.20`），拉取仓库并进入反代服务目录：
+登录 `lxc-nginx-01`（`192.168.5.26`），拉取仓库并进入反代服务目录：
 
 ```bash
 sudo mkdir -p /opt/homelab-platform
@@ -144,7 +144,7 @@ docker compose ps
 
 1. 在管理电脑浏览器打开 `http://192.168.5.21:3000` 完成首次初始化向导（管理界面监听端口设为 `80`，DNS 监听端口设为 `53`，设置管理员账号与强凭据）。
 2. 初始化完成后，按 `services/adguard/README.md` 建议移除/注释 `docker-compose.yml` 中的 `3000:3000/tcp` 临时端口映射并执行 `docker compose up -d` 收口端口。
-3. 登录 `http://192.168.5.21` 进入 **过滤器 -> DNS 重写（DNS rewrites）**，添加规则将 `*.tools.home` 与 `grafana.tools.home` 解析到反代入口 `192.168.5.20`。
+3. 登录 `http://192.168.5.21` 进入 **过滤器 -> DNS 重写（DNS rewrites）**，添加规则将 `*.tools.home` 与 `grafana.tools.home` 解析到反代入口 `192.168.5.26`。
 4. 确认上游 DNS（如 `223.5.5.5` / `119.29.29.29` 或路由器上游）可用，并（可选）在主路由器 DHCP 中将客户端首选 DNS 调整为 `192.168.5.21`。
 
 ### 3. 阶段一内网端到端验证
@@ -153,12 +153,12 @@ docker compose ps
 
 ```bash
 dig @192.168.5.21 grafana.tools.home +short
-curl -fsS -o /dev/null -w "%{http_code}\n" -H "Host: grafana.tools.home" http://192.168.5.20/api/health
+curl -fsS -o /dev/null -w "%{http_code}\n" -H "Host: grafana.tools.home" http://192.168.5.26/api/health
 ```
 
 预期：
 
-- `dig` 返回 `192.168.5.20`
+- `dig` 返回 `192.168.5.26`
 - `curl` 返回 `200`
 - 在管理电脑浏览器访问 `http://grafana.tools.home`，可打开 Grafana 登录页、正常登录并查看 Prometheus 数据面板。
 
@@ -201,7 +201,7 @@ sudo systemctl status tailscaled --no-pager
 
 ```bash
 sudo tailscale up \
-  --advertise-routes=192.168.5.20/32,192.168.5.21/32 \
+  --advertise-routes=192.168.5.26/32,192.168.5.21/32 \
   --advertise-tags=tag:homelab-gateway \
   --accept-dns=false
 ```
@@ -215,7 +215,7 @@ tailscale status
 ### 4. 在 Tailscale Admin Console 完成收口配置
 
 1. **核对路由与关闭 Key Expiry**：进入 **Machines** -> 找到 `lxc-tailscale-01`：
-   - 确认 **Subnets** 仅显示并批准了 `192.168.5.20/32` 和 `192.168.5.21/32`（若未自动批准，手动勾选 Approve 仅此两条）。
+   - 确认 **Subnets** 仅显示并批准了 `192.168.5.26/32` 和 `192.168.5.21/32`（若未自动批准，手动勾选 Approve 仅此两条）。
    - 在节点右侧菜单点击 **Disable key expiry**。
 2. **配置 Split DNS**：进入 **DNS -> Nameservers -> Add nameserver -> Custom**：
    - 填入 `192.168.5.21`
@@ -233,13 +233,13 @@ tailscale status
    - 尝试访问 PVE 管理面 `https://192.168.5.10:8006` -> 预期：**超时或连接被拒绝（不可达）**。
    - 尝试访问主路由 `http://192.168.5.1` -> 预期：**不可达**。
    - 尝试访问 AI 区节点 `http://192.168.5.81`（或 `ssh 192.168.5.81`） -> 预期：**不可达**。
-   - 尝试绕过反代直连 Grafana 原生端口 `http://192.168.5.22:3000` -> 预期：**不可达**（仅反代 `192.168.5.20:80,443` 放行）。
+   - 尝试绕过反代直连 Grafana 原生端口 `http://192.168.5.22:3000` -> 预期：**不可达**（仅反代 `192.168.5.26:80,443` 放行）。
 
 ---
 
 ## 可观测接入（node_exporter）
 
-目标已预先登记在 `services/monitoring/prometheus/targets/node-exporter.yml`。分别在 `lxc-nginx-01`（`.20`）、`lxc-adguard-01`（`.21`）、`lxc-tailscale-01`（`.25`）安装 `prometheus-node-exporter`：
+目标已预先登记在 `services/monitoring/prometheus/targets/node-exporter.yml`。分别在 `lxc-nginx-01`（`.26`）、`lxc-adguard-01`（`.21`）、`lxc-tailscale-01`（`.25`）安装 `prometheus-node-exporter`：
 
 ```bash
 sudo apt update
@@ -271,7 +271,7 @@ sudo reboot
 
 待三台 LXC 恢复运行后核查：
 
-1. `lxc-nginx-01`（`.20`）与 `lxc-adguard-01`（`.21`）：`docker compose ps` 中容器自动恢复为 `running`/`healthy`。
+1. `lxc-nginx-01`（`.26`）与 `lxc-adguard-01`（`.21`）：`docker compose ps` 中容器自动恢复为 `running`/`healthy`。
 2. `lxc-tailscale-01`（`.25`）：`systemctl is-active tailscaled` 为 `active`，`tailscale status` 正常在线并继续通告两条 `/32` 路由。
 3. Prometheus 查询 `up{instance=~"lxc-nginx-01|lxc-adguard-01|lxc-tailscale-01"}` 全为 `1`。
 4. 手机 4G/5G 重新打开 `http://grafana.tools.home` 仍可正常访问。
@@ -323,20 +323,20 @@ sudo systemctl disable --now tailscaled
 
 - Date:
 - Operator:
-- Hosts: lxc-nginx-01 (192.168.5.20), lxc-adguard-01 (192.168.5.21), lxc-tailscale-01 (192.168.5.25)
+- Hosts: lxc-nginx-01 (192.168.5.26), lxc-adguard-01 (192.168.5.21), lxc-tailscale-01 (192.168.5.25)
 - Target Service: grafana.tools.home -> 192.168.5.22:3000
 - Git commit:
 - Snapshots: pre-ingress-v1, pre-adguard-v1, pre-tailscale-v1
 - Stage 1 (Caddy compose & health): pass/fail
-- Stage 1 (AdGuard DNS rewrite grafana.tools.home -> .20): pass/fail
+- Stage 1 (AdGuard DNS rewrite grafana.tools.home -> .26): pass/fail
 - Stage 1 (LAN access http://grafana.tools.home): pass/fail
 - Stage 2 (/dev/net/tun & ip_forward=1): pass/fail
 - Stage 2 (Tailscale /32 routes & key expiry disabled): pass/fail
 - Stage 2 (Split DNS tools.home -> .21 & ACL applied): pass/fail
 - Stage 2 (WAN 4G/5G access http://grafana.tools.home): pass/fail
 - Security Isolation (deny .10:8006 / .1 / .80-89 / .22:3000): pass/fail
-- Prometheus node_exporter targets (up=1 for .20/.21/.25): pass/fail
-- Reboot recovery (.20/.21/.25): pass/fail
+- Prometheus node_exporter targets (up=1 for .26/.21/.25): pass/fail
+- Reboot recovery (.26/.21/.25): pass/fail
 - Issues:
 - Follow-ups:
 ```

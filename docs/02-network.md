@@ -49,7 +49,7 @@ ANY → 192.168.5.10 TCP 22
   - `*.ai.home`
 
 - 示例映射：
-  - `proxy.tools.home → 192.168.5.20`
+  - `proxy.tools.home → 192.168.5.26`
   - `k8s.lab.home → 192.168.5.50`
   - `llm.ai.home → 192.168.5.80`
 

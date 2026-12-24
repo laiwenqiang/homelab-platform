@@ -34,8 +34,8 @@
     - Nginx Proxy:
         icon: nginx.svg
         href: http://proxy.tools.home
-        description: 统一反向代理入口 (lxc-nginx-01 · 192.168.5.20)
-        siteMonitor: http://192.168.5.20
+        description: 统一反向代理入口 (lxc-nginx-01 · 192.168.5.26)
+        siteMonitor: http://192.168.5.26
 
     - Grafana:
         icon: grafana.svg

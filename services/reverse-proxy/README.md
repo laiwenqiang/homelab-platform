@@ -7,7 +7,7 @@
 > 注：主机名沿用架构规划中的 `lxc-nginx-01`，实际反代运行时采用 Caddy 以简化配置与后续 HTTPS 扩展。
 
 - Host：`lxc-nginx-01`
-- IP：`192.168.5.20`
+- IP：`192.168.5.26`
 - Zone：`tools`
 - URL：`http://proxy.tools.home`、`http://grafana.tools.home`
 - Deploy：Docker Compose
@@ -40,11 +40,11 @@
 - `docker compose logs --tail=100 caddy`
 - 校验健康检查端点：
   ```bash
-  curl -fsS -H "Host: proxy.tools.home" http://192.168.5.20/healthz
+  curl -fsS -H "Host: proxy.tools.home" http://192.168.5.26/healthz
   ```
 - 校验 Grafana 反向代理转发：
   ```bash
-  curl -fsS -H "Host: grafana.tools.home" http://192.168.5.20/api/health
+  curl -fsS -H "Host: grafana.tools.home" http://192.168.5.26/api/health
   ```
 - DNS 就绪后在客户端直接访问 `http://grafana.tools.home` 与 `http://proxy.tools.home/healthz`。
 
@@ -62,7 +62,7 @@ Docker volume（本地运行状态，不进 Git）：
 
 ## 安全边界
 
-- **独立故障域**：运行在独立 `lxc-nginx-01`（`192.168.5.20`），不与监控、DNS 或业务容器混部。
+- **独立故障域**：运行在独立 `lxc-nginx-01`（`192.168.5.26`），不与监控、DNS 或业务容器混部。
 - **最小权限**：不挂载 `/var/run/docker.sock`，`Caddyfile` 以 `:ro` 挂载，容器启用 `no-new-privileges:true` 并隔离在独立桥接网络 `ingress` 中。
 - **仅内网访问**：`*.tools.home` 仅通过局域网与 Tailscale WireGuard 加密隧道访问（因此全局配置 `auto_https off`）；禁止将 80/443 端口直接暴露到公网。
 - **网络隔离**：遵守 `docs/02-network.md`，反代只转发至明确登记的内网服务端口（如 `192.168.5.22:3000`），不越权访问 `mgmt` 或 `ai` 区高危接口。

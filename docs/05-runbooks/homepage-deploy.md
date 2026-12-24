@@ -135,7 +135,7 @@ curl -fsS http://127.0.0.1:9100/metrics >/dev/null
 针对 `lxc-homepage-01`（`192.168.5.24`）：
 
 - **放行入站**：
-  - `192.168.5.20`（`lxc-nginx-01`）-> `3000/tcp`
+  - `192.168.5.26`（`lxc-nginx-01`）-> `3000/tcp`
   - `192.168.5.22`（`lxc-monitor-01`）-> `9100/tcp`
   - `192.168.5.11`（管理电脑）-> `22/tcp`、`3000/tcp`（排障）
 - **限制出站**：
@@ -151,7 +151,7 @@ curl -fsS http://127.0.0.1:9100/metrics >/dev/null
 在 `lxc-adguard-01` 配置 DNS 重写：
 
 ```text
-home.tools.home -> 192.168.5.20
+home.tools.home -> 192.168.5.26
 ```
 
 在 `lxc-nginx-01` 配置反向代理，透传原始 `Host` 头以通过 `HOMEPAGE_ALLOWED_HOSTS` 校验：

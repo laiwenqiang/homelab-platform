@@ -2,7 +2,7 @@
 
 ## 目标
 
-在独立 LXC `lxc-adguard-01` 上通过 Docker Compose 运行 [AdGuard Home](https://adguard.com/en/adguard-home/overview.html)（`adguard/adguardhome:v0.107.57`，容器名 `dns-adguard`），承担 HomeLab 内网 DNS 解析、广告过滤以及 `*.tools.home` 到反向代理入口（`192.168.5.20`）的 DNS 重写。
+在独立 LXC `lxc-adguard-01` 上通过 Docker Compose 运行 [AdGuard Home](https://adguard.com/en/adguard-home/overview.html)（`adguard/adguardhome:v0.107.57`，容器名 `dns-adguard`），承担 HomeLab 内网 DNS 解析、广告过滤以及 `*.tools.home` 到反向代理入口（`192.168.5.26`）的 DNS 重写。
 
 - Host：`lxc-adguard-01`
 - IP：`192.168.5.21`
@@ -32,15 +32,15 @@
    - 设置管理员账号与强凭据（仅保存在本机 `adguard_conf` volume，不提交到 Git）
    - 初始化完成后建议注释或移除 `docker-compose.yml` 中的 `3000:3000/tcp` 端口映射并执行 `docker compose up -d`
 5. 在 AdGuard Home 管理界面配置 DNS 重写（Filters -> DNS rewrites）：
-   - `*.tools.home` -> `192.168.5.20`
-   - `grafana.tools.home` -> `192.168.5.20`（显式条目便于核查）
+   - `*.tools.home` -> `192.168.5.26`
+   - `grafana.tools.home` -> `192.168.5.26`（显式条目便于核查）
 
 ## 验证
 
 - `docker compose config`
 - `docker compose ps`（确认 `dns-adguard` 处于 `Up` 状态）
 - `docker compose logs --tail=100 adguardhome`
-- 从客户端或同网段主机验证内网 DNS 解析结果指向 `192.168.5.20`：
+- 从客户端或同网段主机验证内网 DNS 解析结果指向 `192.168.5.26`：
   ```bash
   dig @192.168.5.21 grafana.tools.home
   dig @192.168.5.21 proxy.tools.home

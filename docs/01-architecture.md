@@ -94,7 +94,7 @@
 | 名称 | 类型 | 网段 | IP | 角色 | vCPU | RAM | Disk |
 |------|------|------|----|------|-----:|----:|-----:|
 | pve-01 | host | mgmt | 192.168.5.10 | 宿主机 | 2★ | 4GB★ | — |
-| lxc-nginx-01 | LXC | tools | 192.168.5.20 | 反向代理 | 1 | 512MB | 8GB |
+| lxc-nginx-01 | LXC | tools | 192.168.5.26 | 反向代理 | 1 | 512MB | 8GB |
 | lxc-adguard-01 | LXC | tools | 192.168.5.21 | DNS/AdGuard | 1 | 512MB | 8GB |
 | lxc-monitor-01 | LXC | tools | 192.168.5.22 | Prometheus + Grafana | 2 | 2GB | 30GB |
 | lxc-logging-01 | LXC | tools | 192.168.5.23 | Loki | 2 | 2GB | 30GB |
