@@ -73,9 +73,13 @@
 - ai -> mgmt：默认禁止
 - 外部访问：优先 VPN/Zero Trust；不直接端口映射 PVE 管理界面
 
-### 3.3 统一入口（后续落地）
-- 统一反代入口（例如 `proxy.tools.home`）
-- 子域名：
+### 3.3 统一入口（HTTPS + 内网兼容）
+- 统一反代入口：`lxc-nginx-01`（`192.168.5.21`，Caddy + Cloudflare DNS-01 通配符 HTTPS）
+- 主域名（Option A：Cloudflare 灰云 A 记录 `*.home.0xlion.com -> 192.168.5.21`）：
+  - `https://proxy.home.0xlion.com`
+  - `https://grafana.home.0xlion.com`
+- 内网兼容子域名（`*.tools.home` / `*.lab.home`）：
+  - `proxy.tools.home`
   - `home.tools.home`
   - `freshrss.tools.home`
   - `lobechat.tools.home`
@@ -94,8 +98,8 @@
 | 名称 | 类型 | 网段 | IP | 角色 | vCPU | RAM | Disk |
 |------|------|------|----|------|-----:|----:|-----:|
 | pve-01 | host | mgmt | 192.168.5.10 | 宿主机 | 2★ | 4GB★ | — |
-| lxc-nginx-01 | LXC | tools | 192.168.5.26 | 反向代理 | 1 | 512MB | 8GB |
-| lxc-adguard-01 | LXC | tools | 192.168.5.21 | DNS/AdGuard | 1 | 512MB | 8GB |
+| lxc-nginx-01 | LXC | tools | 192.168.5.21 | 反向代理（CTID 1026） | 1 | 512MB | 8GB |
+| lxc-adguard-01 | LXC | tools | 192.168.5.26 | DNS/AdGuard（CTID 1021） | 1 | 512MB | 8GB |
 | lxc-monitor-01 | LXC | tools | 192.168.5.22 | Prometheus + Grafana | 2 | 2GB | 30GB |
 | lxc-logging-01 | LXC | tools | 192.168.5.23 | Loki | 2 | 2GB | 30GB |
 | lxc-homepage-01 | LXC | tools | 192.168.5.24 | 主页聚合入口（Homepage） | 1 | 512MB | 8GB |

@@ -1,12 +1,38 @@
 {
-	# *.tools.home 仅在内网 LAN 与 Tailscale WireGuard 隧道内通过 HTTP 访问。
-	# 未来如迁移至公网域名并启用 Let's Encrypt DNS-01 自动签发证书：
-	# 1. 移除全局 `auto_https off`（仅对纯内网站点保留 `http://` 前缀）
-	# 2. 使用包含对应 DNS Provider 插件（如 cloudflare）的 Caddy 镜像
-	# 3. 在公网站点块内配置 `tls { dns cloudflare {env.CF_API_TOKEN} }`
-	auto_https off
+	# 使用 Cloudflare DNS-01 为 *.home.0xlion.com 自动签发 Let's Encrypt 通配符证书。
+	# *.tools.home 仅保留作内网与 Tailscale Split DNS 的 HTTP 兼容入口（通过显式 http:// 禁用 HTTPS）。
+	email admin@0xlion.com
 }
 
+*.home.0xlion.com {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+		resolvers 1.1.1.1 223.5.5.5
+	}
+
+	@grafana host grafana.home.0xlion.com
+	handle @grafana {
+		# Caddy 原生透传 Host、X-Forwarded-* 请求头并支持 WebSocket 升级（Grafana Live）
+		reverse_proxy 192.168.5.22:3000
+	}
+
+	@proxy host proxy.home.0xlion.com
+	handle @proxy {
+		handle /healthz {
+			respond "ok" 200
+		}
+
+		handle {
+			respond "HomeLab Reverse Proxy (lxc-nginx-01)" 200
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+
+# Legacy 内网 HTTP 入口（兼容 *.tools.home）
 http://proxy.tools.home {
 	handle /healthz {
 		respond "ok" 200
@@ -23,10 +49,12 @@ http://grafana.tools.home {
 }
 
 # 后续服务示例（对应 LXC/服务就绪后取消注释并重载 Caddy）：
-# http://home.tools.home {
+# @home host home.home.0xlion.com
+# handle @home {
 # 	reverse_proxy 192.168.5.24:3000
 # }
 #
-# http://adguard.tools.home {
-# 	reverse_proxy 192.168.5.21:80
+# @adguard host adguard.home.0xlion.com
+# handle @adguard {
+# 	reverse_proxy 192.168.5.26:80
 # }

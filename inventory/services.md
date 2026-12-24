@@ -2,9 +2,9 @@
 
 | Service | Host | Deploy | Data | Backup | URL |
 |---|---|---|---|---|---|
-| Nginx/Caddy | lxc-nginx-01 (tools) | docker-compose (Caddy) | — | — | proxy.tools.home |
+| Nginx/Caddy | lxc-nginx-01 (tools) | docker-compose (Caddy + CF DNS-01) | — | — | https://proxy.home.0xlion.com (legacy: proxy.tools.home) |
 | AdGuard Home | lxc-adguard-01 (tools) | docker | volume | yes | adguard.tools.home |
-| Prometheus + Grafana | lxc-monitor-01 (tools) | docker-compose | volume | yes | grafana.tools.home |
+| Prometheus + Grafana | lxc-monitor-01 (tools) | docker-compose | volume | yes | https://grafana.home.0xlion.com (legacy: grafana.tools.home) |
 | Loki | lxc-logging-01 (tools) | docker-compose | volume | yes | — |
 | Homepage | lxc-homepage-01 (tools) | docker-compose | config (Git) | yes | home.tools.home |
 | Tailscale Gateway | lxc-tailscale-01 (tools) | systemd | — | yes | — |

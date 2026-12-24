@@ -7,7 +7,7 @@
     type: bare-metal
 
 - targets:
-    - 192.168.5.26:9100
+    - 192.168.5.21:9100
   labels:
     instance: lxc-nginx-01
     zone: tools
@@ -15,7 +15,7 @@
     type: lxc
 
 - targets:
-    - 192.168.5.21:9100
+    - 192.168.5.26:9100
   labels:
     instance: lxc-adguard-01
     zone: tools

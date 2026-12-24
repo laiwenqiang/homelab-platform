@@ -1,7 +1,9 @@
 services:
   caddy:
-    image: caddy:2.9.1-alpine
+    build: .
     container_name: ingress-caddy
+    environment:
+      CF_API_TOKEN: ${CF_API_TOKEN:?set CF_API_TOKEN in .env}
     ports:
       - "80:80"
       - "443:443"
