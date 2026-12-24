@@ -7,7 +7,7 @@
 *.home.0xlion.com {
 	tls {
 		dns cloudflare {env.CF_API_TOKEN}
-		resolvers 1.1.1.1 223.5.5.5
+		resolvers 223.5.5.5 119.29.29.29
 	}
 
 	@grafana host grafana.home.0xlion.com
