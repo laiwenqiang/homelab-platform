@@ -37,6 +37,7 @@
 | 监控 | 192.168.5.22 | Prometheus / Grafana |
 | 日志系统 | 192.168.5.23 | Loki / ELK |
 | 主页导航 | 192.168.5.24 | Homepage（统一聚合入口） |
+| Tailscale 网关 | 192.168.5.25 | lxc-tailscale-01（Subnet Router，仅通告反代与 DNS） |
 | 软路由 | 192.168.5.30 | OpenWrt（可选/按需） |
 | 新闻订阅 | 192.168.5.31 | TrendRadar |
 | 聊天助手 | 192.168.5.32 | LobeChat |

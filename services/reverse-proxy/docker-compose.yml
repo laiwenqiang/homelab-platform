@@ -1,0 +1,24 @@
+services:
+  caddy:
+    image: caddy:2.9.1-alpine
+    container_name: ingress-caddy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - ingress
+
+networks:
+  ingress:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

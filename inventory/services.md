@@ -2,11 +2,12 @@
 
 | Service | Host | Deploy | Data | Backup | URL |
 |---|---|---|---|---|---|
-| Nginx/Caddy | lxc-nginx-01 (tools) | systemd | — | — | proxy.tools.home |
+| Nginx/Caddy | lxc-nginx-01 (tools) | docker-compose (Caddy) | — | — | proxy.tools.home |
 | AdGuard Home | lxc-adguard-01 (tools) | docker | volume | yes | adguard.tools.home |
 | Prometheus + Grafana | lxc-monitor-01 (tools) | docker-compose | volume | yes | grafana.tools.home |
 | Loki | lxc-logging-01 (tools) | docker-compose | volume | yes | — |
 | Homepage | lxc-homepage-01 (tools) | docker-compose | config (Git) | yes | home.tools.home |
+| Tailscale Gateway | lxc-tailscale-01 (tools) | systemd | — | yes | — |
 | TrendRadar | lxc-trendradar-01 (tools) | docker-compose | volume | yes | trendradar.tools.home |
 | LobeChat | lxc-lobechat-01 (tools) | systemd/docker | volume | yes | lobechat.tools.home |
 | k3s (GitOps) | vm-k8s-01 (lab) | kubeadm/k3s | PV | yes | argocd.lab.home |

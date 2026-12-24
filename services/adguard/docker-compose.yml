@@ -1,0 +1,26 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome:v0.107.57
+    container_name: dns-adguard
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+      # 3000 仅用于首次初始化向导；初始化完成后可移除该端口映射
+      - "3000:3000/tcp"
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - dns
+
+networks:
+  dns:
+    driver: bridge
+
+volumes:
+  adguard_work:
+  adguard_conf:
