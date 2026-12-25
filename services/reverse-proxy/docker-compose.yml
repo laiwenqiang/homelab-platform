@@ -1,0 +1,26 @@
+services:
+  caddy:
+    build: .
+    container_name: ingress-caddy
+    environment:
+      CF_API_TOKEN: ${CF_API_TOKEN:?set CF_API_TOKEN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - ingress
+
+networks:
+  ingress:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

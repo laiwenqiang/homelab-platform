@@ -1,0 +1,68 @@
+{
+	# 使用 Cloudflare DNS-01 为 home.0xlion.com 与 *.home.0xlion.com 自动签发 Let's Encrypt 证书。
+	# *.tools.home 仅保留作内网与 Tailscale Split DNS 的 HTTP 兼容入口（通过显式 http:// 禁用 HTTPS）。
+	email admin@0xlion.com
+}
+
+home.0xlion.com {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+		resolvers 223.5.5.5 119.29.29.29
+	}
+
+	reverse_proxy 192.168.5.24:3000
+}
+
+*.home.0xlion.com {
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+		resolvers 223.5.5.5 119.29.29.29
+	}
+
+	@grafana host grafana.home.0xlion.com
+	handle @grafana {
+		# Caddy 原生透传 Host、X-Forwarded-* 请求头并支持 WebSocket 升级（Grafana Live）
+		reverse_proxy 192.168.5.22:3000
+	}
+
+	@adguard host adguard.home.0xlion.com
+	handle @adguard {
+		reverse_proxy 192.168.5.26:80
+	}
+
+	@wrt host wrt.home.0xlion.com
+	handle @wrt {
+		reverse_proxy 192.168.5.30:80
+	}
+
+	@proxy host proxy.home.0xlion.com
+	handle @proxy {
+		handle /healthz {
+			respond "ok" 200
+		}
+
+		handle {
+			respond "HomeLab Reverse Proxy (lxc-nginx-01)" 200
+		}
+	}
+
+	handle {
+		respond "Not Found" 404
+	}
+}
+
+# Legacy 内网 HTTP 入口（兼容 *.tools.home）
+http://proxy.tools.home {
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	handle {
+		respond "HomeLab Reverse Proxy (lxc-nginx-01)" 200
+	}
+}
+
+http://grafana.tools.home {
+	# Caddy 原生透传 Host、X-Forwarded-* 请求头并支持 WebSocket 升级（Grafana Live）
+	reverse_proxy 192.168.5.22:3000
+}

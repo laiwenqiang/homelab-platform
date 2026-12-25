@@ -41,7 +41,7 @@
 
 在 PVE 中创建非特权 LXC `lxc-homepage-01`：
 
-- IP：`192.168.5.24/24`，网关 `192.168.5.1`，DNS `192.168.5.21`（AdGuard Home）
+- IP：`192.168.5.24/24`，网关 `192.168.5.1`，DNS `192.168.5.26`（AdGuard Home）
 - 资源：1 vCPU / 512MB RAM / 8GB Disk（如后续启用大量实时 Widget，可按需调整至 1GB RAM）
 - 网络：`tools` 区
 - 启用 LXC 嵌套特性（`nesting=1`）以运行 Docker
@@ -135,14 +135,14 @@ curl -fsS http://127.0.0.1:9100/metrics >/dev/null
 针对 `lxc-homepage-01`（`192.168.5.24`）：
 
 - **放行入站**：
-  - `192.168.5.20`（`lxc-nginx-01`）-> `3000/tcp`
+  - `192.168.5.21`（`lxc-nginx-01`）-> `3000/tcp`
   - `192.168.5.22`（`lxc-monitor-01`）-> `9100/tcp`
   - `192.168.5.11`（管理电脑）-> `22/tcp`、`3000/tcp`（排障）
 - **限制出站**：
   - `DROP` `192.168.5.24 -> 192.168.5.1/32`（主路由管理口，仅保留必要网关路由/DNS）
   - `DROP` `192.168.5.24 -> 192.168.5.10/32`（PVE 管理口 `8006/tcp`、`22/tcp`）
   - `DROP` `192.168.5.24 -> 192.168.5.80/29`（`ai` 高风险区）
-  - `ACCEPT` 仅 `tools` / `lab` 区被探测服务的 HTTP/HTTPS 端口及内网 DNS（`192.168.5.21:53`）
+  - `ACCEPT` 仅 `tools` / `lab` 区被探测服务的 HTTP/HTTPS 端口及内网 DNS（`192.168.5.26:53`）
 
 ## 内网反代与外网访问方案
 
@@ -151,7 +151,7 @@ curl -fsS http://127.0.0.1:9100/metrics >/dev/null
 在 `lxc-adguard-01` 配置 DNS 重写：
 
 ```text
-home.tools.home -> 192.168.5.20
+home.tools.home -> 192.168.5.21
 ```
 
 在 `lxc-nginx-01` 配置反向代理，透传原始 `Host` 头以通过 `HOMEPAGE_ALLOWED_HOSTS` 校验：
@@ -187,7 +187,7 @@ server {
 
 #### 方案 B：私人 VPN（WireGuard / Tailscale，推荐作为完整访问方案）
 
-- 外部设备连入 VPN 后使用内网 DNS（`192.168.5.21`），直接访问 `http://home.tools.home`。
+- 外部设备连入 VPN 后使用内网 DNS（`192.168.5.26`），直接访问 `http://home.tools.home`。
 - 所有服务（含 Homepage）公网零暴露，且从 Homepage 点击 OpenWrt、Grafana、LobeChat 等内网服务链接均可正常打开。
 - 可与方案 A 共存：平时看状态走方案 A，需要进入内网服务操作时开启 VPN。
 

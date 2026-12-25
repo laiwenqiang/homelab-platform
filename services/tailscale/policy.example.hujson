@@ -1,0 +1,41 @@
+// Tailscale ACL Policy Template (HuJSON) for HomeLab
+// Paste into Tailscale Admin Console -> Access Controls
+// Reference: docs/06-decisions/adr-0005-tailscale-remote-access.md
+{
+  // Restrict who can assign the gateway tag to nodes.
+  "tagOwners": {
+    "tag:homelab-gateway": ["autogroup:admin"],
+  },
+
+  // Auto-approve only the two /32 host routes advertised by lxc-tailscale-01 (192.168.5.25).
+  // Never advertise or auto-approve the full 192.168.5.0/24 subnet.
+  "autoApprovers": {
+    "routes": {
+      // lxc-nginx-01 (Caddy reverse proxy, CTID 1026)
+      "192.168.5.21/32": ["tag:homelab-gateway"],
+      // lxc-adguard-01 (AdGuard Home internal DNS, CTID 1021)
+      "192.168.5.26/32": ["tag:homelab-gateway"],
+    },
+  },
+
+  // Least-privilege ACLs (default-deny for everything not explicitly permitted below).
+  // Intentionally excluded:
+  // - 192.168.5.10/32 (mgmt / pve-01:8006,22) & 192.168.5.1/32 (router):
+  //   PVE management plane must NEVER be exposed over remote VPN.
+  // - 192.168.5.80-192.168.5.89 (ai zone / vm-model-01, vm-openclaw-01):
+  //   High-risk AI execution zone is strictly isolated from external access.
+  // - 192.168.5.22-192.168.5.79 (tools backends & lab k8s):
+  //   Internal backends are reached only via Caddy reverse proxy (192.168.5.21), not directly.
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["autogroup:admin"],
+      "dst": [
+        // Caddy reverse proxy HTTP/HTTPS entrypoints (*.home.0xlion.com & *.tools.home)
+        "192.168.5.21:80,443",
+        // AdGuard Home DNS resolution for Split DNS (tools.home)
+        "192.168.5.26:53",
+      ],
+    },
+  ],
+}

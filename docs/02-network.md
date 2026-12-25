@@ -43,18 +43,23 @@ ANY → 192.168.5.10 TCP 22
 ## DNS / 域名（示例）
 > 提高可读性与排障效率
 
-- 内网域：
+- 主域名（Cloudflare 灰云 A 记录 + Caddy DNS-01 HTTPS）：
+  - `*.home.0xlion.com → 192.168.5.21`
+  - `https://proxy.home.0xlion.com → 192.168.5.21`
+  - `https://grafana.home.0xlion.com → 192.168.5.21 → 192.168.5.22:3000`
+
+- 内网域（Legacy / Split DNS）：
   - `*.lab.home`
   - `*.tools.home`
   - `*.ai.home`
 
 - 示例映射：
-  - `proxy.tools.home → 192.168.5.20`
+  - `proxy.tools.home → 192.168.5.21`
   - `k8s.lab.home → 192.168.5.50`
   - `llm.ai.home → 192.168.5.80`
 
 - 统一反代入口：
-  - `proxy.tools.home`
+  - `https://proxy.home.0xlion.com`（内网兼容：`proxy.tools.home`）
 
 ## 设计逻辑说明
 当前环境无法做二层隔离，因此采用：

@@ -18,11 +18,12 @@
 | Name | Type | Purpose | Network | IP | vCPU | RAM | Disk |
 |---|---|---|---|---|---:|---:|---:|
 | pve-01 | bare-metal | 宿主机（Hypervisor） | mgmt | 192.168.5.10 | 2★ | 4GB★ | — |
-| lxc-nginx-01 | LXC | 反向代理（Nginx/Caddy） | tools | 192.168.5.20 | 1 | 512MB | 8GB |
-| lxc-adguard-01 | LXC | DNS / AdGuard | tools | 192.168.5.21 | 1 | 512MB | 8GB |
+| lxc-nginx-01 | LXC | 反向代理（Caddy，CTID 1026） | tools | 192.168.5.21 | 1 | 512MB | 8GB |
+| lxc-adguard-01 | LXC | DNS / AdGuard（CTID 1021） | tools | 192.168.5.26 | 1 | 512MB | 8GB |
 | lxc-monitor-01 | LXC | Prometheus + Grafana | tools | 192.168.5.22 | 2 | 2GB | 30GB |
 | lxc-logging-01 | LXC | Loki | tools | 192.168.5.23 | 2 | 2GB | 30GB |
 | lxc-homepage-01 | LXC | 主页聚合入口（Homepage） | tools | 192.168.5.24 | 1 | 512MB | 8GB |
+| lxc-tailscale-01 | LXC | Tailscale 私有外网网关 | tools | 192.168.5.25 | 1 | 256MB | 4GB |
 | vm-openwrt-01 | VM | 实验路由（OpenWrt） | tools | 192.168.5.30 | 1 | 512MB | 4GB |
 | lxc-trendradar-01 | LXC | TrendRadar | tools | 192.168.5.31 | 2 | 2GB | 30GB |
 | lxc-lobechat-01 | LXC | LobeChat | tools | 192.168.5.32 | 2 | 3GB | 20GB |
@@ -38,5 +39,5 @@
 
 | 项目 | 必选合计 | +可选全部 | 上限 |
 |------|--------:|----------:|-----:|
-| RAM | 24.5GB ✓ | 31GB ⚠ | 26GB |
-| Disk | ~314GB | ~438GB | ~750GB ✓ |
+| RAM | 24.75GB ✓ | 31.25GB ⚠ | 26GB |
+| Disk | ~318GB | ~442GB | ~750GB ✓ |
