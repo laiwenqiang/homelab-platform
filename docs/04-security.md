@@ -9,7 +9,7 @@
 - PVE：仅 mgmt 网段可访问；禁止公网暴露
 - SSH：禁密码登录（仅 key），必要时加 Fail2ban
 - Secrets：不进 Git（用 .env.example、secrets.example.md 占位）
-- OpenClaw：独立 VM + 网络隔离 + skills 白名单（见 ADR）
+- Agent：独立 VM + 网络隔离 + skills 白名单（见 ADR）
 
 ## 后续增强（路线）
 - SSO（Keycloak/Authelia）

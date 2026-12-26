@@ -5,4 +5,4 @@
 - M2: K8s 学习栈（k3s + ArgoCD）
 - M3: 可观测完善（Prometheus/Grafana + Loki + 告警）
 - M4: 安全与身份（SSO/Secrets/最小权限）
-- M5: AI 平台化（OpenClaw 隔离 + 模型服务 + RAG demo）
+- M5: AI 平台化（Agent 隔离 + 模型服务 + RAG demo）

@@ -19,4 +19,3 @@
 - `lobechat.tools.home`
 - `argocd.lab.home`
 - `llama.ai.home`
-- `openclaw.ai.home`

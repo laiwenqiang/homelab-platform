@@ -91,11 +91,6 @@
         href: http://llm.ai.home
         description: 本地大模型服务，按需开机 (vm-model-01 · 192.168.5.80)
 
-    - OpenClaw:
-        icon: mdi-robot-outline
-        href: http://openclaw.ai.home
-        description: 隔离区可执行 AI Agent (vm-openclaw-01 · 192.168.5.81)
-
 - 管理平面 (仅管理终端可达):
     - Proxmox VE:
         icon: proxmox.svg

@@ -29,11 +29,11 @@
 | lxc-lobechat-01 | LXC | LobeChat | tools | 192.168.5.32 | 2 | 3GB | 20GB |
 | vm-k8s-01 | VM | k3s 单节点（学习/GitOps） | lab | 192.168.5.50 | 6 | 8GB | 100GB |
 | vm-model-01 | VM | Ollama 模型服务 | ai | 192.168.5.80 | 4 | 6GB | 120GB |
-| vm-openclaw-01 | VM | OpenClaw（隔离 AI Agent） | ai | 192.168.5.81 | 4 | 6GB | 80GB |
+| vm-agent-01 | VM | Agent（隔离 AI Agent） | ai | 192.168.5.81 | 4 | 6GB | 80GB |
 
 > ★ 宿主机保留资源，不计入 Guest 分配总量。
 > vm-openwrt-01、vm-model-01为可选，按需部署。
-> vm-model-01 与 vm-openclaw-01 不可同时满载运行，默认关机按需启动。
+> vm-model-01 与 vm-agent-01 不可同时满载运行，默认关机按需启动。
 
 ## 资源汇总
 
