@@ -9,14 +9,16 @@
 - `https://grafana.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.22:3000`（Grafana）
 - `https://adguard.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.26:80`（AdGuard Home）
 - `https://wrt.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.30:80`（OpenWrt）
+- `https://langfuse.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.27:3000`（Langfuse）
 
 ## 内网域名（Legacy / Local DNS）
 
 - `proxy.tools.home`
 - `home.tools.home`
 - `grafana.tools.home`
+- `langfuse.tools.home` -> `192.168.5.21` -> `192.168.5.27:3000`（Langfuse）
 - `trendradar.tools.home`
-- `lobechat.tools.home`
+- `lobechat.tools.home`（暂未启用/规划中）
 - `argocd.lab.home`
 - `llama.ai.home`
-- `openclaw.ai.home`
+- `agent.ai.home`

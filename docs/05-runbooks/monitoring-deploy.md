@@ -41,7 +41,7 @@ Monitor PR 必须保持 Draft，直到以下条件全部完成：
 - `docs/01-architecture.md`
 - `docs/05-runbooks/monitoring-deploy.md`
 
-不应包含 baseline、OpenClaw、Trellis workspace、临时文件或本地密钥。
+不应包含 baseline、Agent、Trellis workspace、临时文件或本地密钥。
 
 ### 2. 准备 LXC
 

@@ -55,6 +55,14 @@
     type: lxc
 
 - targets:
+    - 192.168.5.27:9100
+  labels:
+    instance: lxc-langfuse-01
+    zone: tools
+    role: ai-observability
+    type: lxc
+
+- targets:
     - 192.168.5.30:9100
   labels:
     instance: vm-openwrt-01
@@ -97,7 +105,7 @@
 - targets:
     - 192.168.5.81:9100
   labels:
-    instance: vm-openclaw-01
+    instance: vm-agent-01
     zone: ai
     role: ai-agent
     type: vm

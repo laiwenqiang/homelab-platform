@@ -10,7 +10,7 @@
 | mgmt | 192.168.5.1–19 | PVE 管理区，仅管理终端可达 |
 | tools | 192.168.5.20–49 | 日常工具 LXC/VM（反代、监控、DNS、日志等） |
 | lab | 192.168.5.50–79 | K8s 学习区 / 实验环境 |
-| ai | 192.168.5.80–89 | 高风险区（OpenClaw / 下载类 / 可疑代码） |
+| ai | 192.168.5.80–89 | 高风险区（Agent / 下载类 / 可疑代码） |
 | reserve | 192.168.5.90–99 | 未来扩展 |
 | clients (DHCP) | 192.168.5.100–199 | 手机 / 笔记本 / 家庭终端 |
 | reserve | 192.168.5.200–254 | IoT / Guest / 预留 |
@@ -39,9 +39,10 @@
 | 主页导航 | 192.168.5.24 | Homepage（统一聚合入口） |
 | Tailscale 网关 | 192.168.5.25 | lxc-tailscale-01（Subnet Router，仅通告反代与 DNS） |
 | DNS / AdGuard | 192.168.5.26 | lxc-adguard-01（CTID 1021，内网解析） |
+| AI 可观测（Langfuse） | 192.168.5.27 | lxc-langfuse-01（Langfuse v3，AI Agent 指标/Trace） |
 | 软路由 | 192.168.5.30 | OpenWrt（可选/按需） |
 | 新闻订阅 | 192.168.5.31 | TrendRadar |
-| 聊天助手 | 192.168.5.32 | LobeChat |
+| 聊天助手 | 192.168.5.32 | LobeChat（暂未启用 / 低优先级） |
 
 ---
 
@@ -50,7 +51,7 @@
 | 服务 | IP | 说明 |
 |------|----------|------|
 | AI 模型 | 192.168.5.80 | Ollama |
-| AI Agent | 192.168.5.81 | OpenClaw |
+| AI Agent | 192.168.5.81 | Agent（vm-agent-01） |
 
 ---
 

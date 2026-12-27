@@ -1,4 +1,4 @@
-# ADR-0002: OpenClaw 等可执行 AI 的隔离策略
+# ADR-0002: Agent 等可执行 AI 的隔离策略
 
 - Status: Proposed
 - Date: 2026-02-15
@@ -7,7 +7,7 @@
 可执行型 AI/Agent 可能拥有运行命令、安装扩展、访问内部服务的能力，属于高风险工作负载。
 
 ## Decision
-- OpenClaw 独立 VM 部署
+- Agent 独立 VM 部署
 - 网络：放置在 ai 网段；默认禁止访问 mgmt；仅允许访问 lab 中 K8s API（最小端口）
 - 权限：K8s 使用最小 RBAC token；skills/扩展采用白名单策略
 
