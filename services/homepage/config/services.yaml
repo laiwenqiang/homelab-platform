@@ -61,7 +61,7 @@
         description: 日志聚合系统 (lxc-logging-01 · 192.168.5.23)
 
     - Langfuse:
-        icon: langfuse.svg
+        icon: https://langfuse.home.0xlion.com/icon.svg
         href: https://langfuse.home.0xlion.com
         description: AI Agent 指标追踪与评测 (lxc-langfuse-01 · 192.168.5.27)
         siteMonitor: http://192.168.5.27:3000/api/public/health
