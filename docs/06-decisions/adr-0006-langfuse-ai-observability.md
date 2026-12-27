@@ -24,11 +24,17 @@
    - 允许 `ai` 区（`vm-agent-01`）及局域网开发终端以**单向 OTLP/HTTP**（`http://192.168.5.27:3000/api/public/otel` 或 `https://langfuse.home.0xlion.com/api/public/otel`）推送 Trace，禁止 `lxc-langfuse-01` 反向访问 `mgmt` 或 `ai` 区。
 3. **安全与遥测收口**：
    - 全部容器启用 `security_opt: [no-new-privileges:true]`，关闭 Langfuse 上报遥测（`TELEMETRY_ENABLED: "false"`）与实验特性，所有密钥通过权限 `0600` 的本地 `.env` fail-fast 注入。
+4. **双层 AI 可观测协同（OTel Collector + Prometheus Exemplars + Grafana + Langfuse）**：
+   - 在 `lxc-monitor-01`（`192.168.5.22`）部署 `otel-collector`（监听 OTLP/HTTP `:4318`）作为统一采集入口，Agent 仅需单向推送 OTLP HTTP 至 `http://192.168.5.22:4318`，由 Collector 自动完成双路分流（fan-out）：
+     - **Trace 明细流向 Langfuse**：将完整 OTLP Traces 转发至 `lxc-langfuse-01`（`/api/public/otel`，使用 `services/monitoring/.env` 中的 `LANGFUSE_OTLP_AUTH` 鉴权），留存 Prompt/Completion、Tool 入参出参、成本核算与 Eval 评测。
+     - **聚合指标与 Exemplars 流向 Prometheus**：将 Span 派生指标与自定义 AI 指标通过 OTLP 推送至 Prometheus v3（启用 `--web.enable-otlp-receiver` 与 `--enable-feature=exemplar-storage`），在低基数时序指标上保留携带 `trace_id` 的 Exemplars。
+   - **Grafana 一键下钻联动**：Grafana 的 Prometheus 数据源通过 Exemplars `trace_id` 关联跳转至 `https://langfuse.home.0xlion.com/project/ai-agents/traces/${__value.raw}`，在 `AI Agent Efficiency & Traces` 看板发现延迟/Token/错误异常毛刺时，可直接下钻到 Langfuse 对应 Trace 根因详情。
 
 ## Consequences
 
 **收益：**
 - **端到端 Agent 效能洞察**：完整采集每次会话与子任务的 Trace、Span、Tool 耗时、TTFT、Token 成本、缓存命中与上下文增长曲线，精准定位重试死循环与慢工具。
+- **双层互补与高效排障闭环**：Prometheus（`lxc-monitor-01`）承担低基数高压缩长周期指标聚合、分位统计与告警基座，Langfuse（`lxc-langfuse-01`）承担高基数 Prompt/Tool 明细与评估；借助 `otel-collector` 分流与 Grafana Exemplar `trace_id` 直达链接，实现“指标趋势/告警 -> Exemplar `trace_id` -> Langfuse Trace 明细”的无缝下钻。
 - **Prompt 与评估闭环**：获得 Prompt 版本管理、Playground 复现及 LLM-as-a-Judge 自动化打分能力，支持持续迭代 Agent 执行效率。
 - **故障域隔离与可控资源边界**：ClickHouse 与后台 Worker 的 CPU/RAM 波动被完全限定在 `lxc-langfuse-01` 的 4 vCPU / 6GB 边界内，不影响核心网络与基础监控。
 
@@ -36,6 +42,7 @@
 - **较高的基础内存占用**：6 容器栈常驻占用约 5–6GB 内存，占用一部分当前空闲 RAM；后续若批量启用 LobeChat / k3s / Loki 等规划组件，需要重新核对 PVE 26GB 总分配水位。
 - **ClickHouse 低内存并发约束**：`2 GiB` 上限下不适合高并发大跨度全表查询或无限制批量导入，需保留 `LANGFUSE_INGESTION_QUEUE_PROCESSING_CONCURRENCY=2` 等限流配置。
 - **多状态卷备份要求**：需同时保障 PostgreSQL、ClickHouse 与 MinIO 数据卷及 `.env`（含 `ENCRYPTION_KEY`、`SALT`）的完整备份，否则历史 Trace 或加密凭据无法完整恢复。
+- **跨栈配置联动要求**：`lxc-monitor-01` 上的 `otel-collector` 依赖 `services/monitoring/.env` 中的 `LANGFUSE_OTLP_AUTH` 凭证及 Grafana 数据源的 Langfuse 项目路由（`project/ai-agents`），若 Langfuse 项目标识或 OTLP 密钥轮换，需同步更新监控栈配置。
 
 ## Alternatives considered
 

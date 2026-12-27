@@ -100,7 +100,7 @@
 | pve-01 | host | mgmt | 192.168.5.10 | 宿主机 | 2★ | 4GB★ | — | 运行中 |
 | lxc-nginx-01 | LXC | tools | 192.168.5.21 | 反向代理（CTID 1026） | 1 | 512MB | 8GB | 运行中 |
 | lxc-adguard-01 | LXC | tools | 192.168.5.26 | DNS/AdGuard（CTID 1021） | 1 | 512MB | 8GB | 运行中 |
-| lxc-monitor-01 | LXC | tools | 192.168.5.22 | Prometheus + Grafana | 2 | 2GB | 30GB | 运行中 |
+| lxc-monitor-01 | LXC | tools | 192.168.5.22 | Prometheus + Grafana + OTel Collector | 2 | 2GB | 30GB | 运行中 |
 | lxc-logging-01 | LXC | tools | 192.168.5.23 | Loki | 2 | 2GB | 30GB | 规划中/未启用 |
 | lxc-homepage-01 | LXC | tools | 192.168.5.24 | 主页聚合入口（Homepage） | 1 | 512MB | 8GB | 运行中 |
 | lxc-tailscale-01 | LXC | tools | 192.168.5.25 | Tailscale 私有外网网关 | 1 | 256MB | 4GB | 运行中 |
@@ -137,7 +137,10 @@
 ### 5.2 可观测中心（tools）
 - v1：Prometheus + Grafana
 - v1.1：Loki（日志）+ 告警通道（ntfy/Telegram）
-- v1.2：Langfuse v3（AI Agent 指标/Trace/评测，独立 LXC）
+- v1.2：Langfuse v3（AI Agent 指标/Trace/评测，独立 LXC）+ 双层 AI 可观测协同架构
+  - `OTel Collector`（部署在 `lxc-monitor-01`，`192.168.5.22:4318`）：统一接收 Agent OTLP HTTP 上报，分流至两层：
+    - **聚合指标层（Prometheus v3 + Grafana）**：开启 `--web.enable-otlp-receiver` 与 `--enable-feature=exemplar-storage`，保存低基数聚合指标（调用量、Token、Cache 命中率、延迟分位、工具调用分布）及携带 `trace_id` 的 Exemplars，通过 Grafana `AI Agent Efficiency & Traces` 看板展示并支持一键跳转 Langfuse。
+    - **明细与评测层（Langfuse v3，`lxc-langfuse-01`）**：保存完整 Trace/Span、Prompt、Tool 入参出参、成本与评测（Scores/Eval），承担问题根因定位与效率调优。
 - v2：Tempo/Jaeger + OpenTelemetry（链路追踪）
 
 ### 5.3 数据中心（后续）

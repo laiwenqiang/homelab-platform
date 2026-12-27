@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | Nginx/Caddy | lxc-nginx-01 (tools) | docker-compose (Caddy + CF DNS-01) | — | — | https://proxy.home.0xlion.com (legacy: proxy.tools.home) | 运行中 |
 | AdGuard Home | lxc-adguard-01 (tools) | docker | volume | yes | https://adguard.home.0xlion.com (legacy: adguard.tools.home) | 运行中 |
-| Prometheus + Grafana | lxc-monitor-01 (tools) | docker-compose | volume | yes | https://grafana.home.0xlion.com (legacy: grafana.tools.home) | 运行中 |
+| Prometheus + Grafana + OTel Collector | lxc-monitor-01 (tools) | docker-compose | volume | yes | https://grafana.home.0xlion.com (legacy: grafana.tools.home) | 运行中 |
 | Loki | lxc-logging-01 (tools) | docker-compose | volume | yes | — | 规划中/未启用 |
 | Homepage | lxc-homepage-01 (tools) | docker-compose | config (Git) | yes | https://home.0xlion.com (legacy: home.tools.home) | 运行中 |
 | Tailscale Gateway | lxc-tailscale-01 (tools) | systemd | — | yes | — | 运行中 |

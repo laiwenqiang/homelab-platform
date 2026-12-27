@@ -7,6 +7,8 @@ services:
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=15d
       - --storage.tsdb.wal-compression
+      - --web.enable-otlp-receiver
+      - --enable-feature=exemplar-storage
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./prometheus/targets:/etc/prometheus/targets:ro
@@ -33,6 +35,25 @@ services:
       - ./grafana/dashboards:/etc/grafana/dashboards:ro
     ports:
       - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.119.0
+    container_name: monitoring-otel-collector
+    depends_on:
+      - prometheus
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    environment:
+      LANGFUSE_OTLP_AUTH: ${LANGFUSE_OTLP_AUTH:?set LANGFUSE_OTLP_AUTH in .env}
+    volumes:
+      - ./otel-collector/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4318:4318"
+    mem_limit: 192m
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
     networks:
       - monitoring
