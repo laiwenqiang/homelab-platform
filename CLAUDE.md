@@ -36,6 +36,10 @@
 - Zero context switching required from the user
 - Go fix failing CI tests without being told how
 
+### 7. Git & PR Delivery
+- Deliver repository changes on a feature branch: commit, push to remote, and open a Pull Request by default (do not stop at a local-only commit unless the user explicitly asks not to push/open a PR)
+- Never push directly to `main`
+
 ## Task Management
 
 1. **Plan First**: Write plan to `tasks/todo.md` with checkable items
