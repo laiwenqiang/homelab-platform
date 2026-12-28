@@ -8,3 +8,9 @@ datasources:
     url: http://prometheus:9090
     isDefault: true
     editable: false
+    jsonData:
+      httpMethod: POST
+      exemplarTraceIdDestinations:
+        - name: trace_id
+          url: https://langfuse.home.0xlion.com/project/ai-agents/traces/$${__value.raw}
+          urlDisplayLabel: View Trace in Langfuse

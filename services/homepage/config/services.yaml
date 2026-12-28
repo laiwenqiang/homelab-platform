@@ -60,6 +60,12 @@
         href: http://192.168.5.22:3000/explore
         description: 日志聚合系统 (lxc-logging-01 · 192.168.5.23)
 
+    - Langfuse:
+        icon: https://langfuse.home.0xlion.com/icon.svg
+        href: https://langfuse.home.0xlion.com
+        description: AI Agent 指标追踪与评测 (lxc-langfuse-01 · 192.168.5.27)
+        siteMonitor: http://192.168.5.27:3000/api/public/health
+
 - 日常工具 (Tools):
     - TrendRadar:
         icon: mdi-newspaper-variant-outline
@@ -70,8 +76,8 @@
     - LobeChat:
         icon: lobe-chat.svg
         href: http://lobechat.tools.home
-        description: 日常 AI 聊天助手 (lxc-lobechat-01 · 192.168.5.32)
-        siteMonitor: http://lobechat.tools.home
+        description: 暂未启用 / 低优先级 (lxc-lobechat-01 · 192.168.5.32)
+        # siteMonitor: http://lobechat.tools.home
 
     - FreshRSS:
         icon: freshrss.svg
@@ -91,10 +97,10 @@
         href: http://llm.ai.home
         description: 本地大模型服务，按需开机 (vm-model-01 · 192.168.5.80)
 
-    - OpenClaw:
+    - Agent:
         icon: mdi-robot-outline
-        href: http://openclaw.ai.home
-        description: 隔离区可执行 AI Agent (vm-openclaw-01 · 192.168.5.81)
+        href: http://agent.ai.home
+        description: 隔离区可执行 AI Agent (vm-agent-01 · 192.168.5.81)
 
 - 管理平面 (仅管理终端可达):
     - Proxmox VE:

@@ -12,7 +12,7 @@ homelab-platform
 - 日常工具：
   - TrendRadar：Docker Compose 部署（运行在工具区 VM/LXC 里）
   - LobeChat：运行在 LXC（不进 K8s）
-- 高风险/可执行型 AI（如 OpenClaw）：独立 VM 隔离（见 ADR）
+- 高风险/可执行型 AI（如 Agent）：独立 VM 隔离（见 ADR）
 
 ## 快速导航
 - 概览：[docs/00-overview.md](docs/00-overview.md)
