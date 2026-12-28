@@ -42,7 +42,18 @@
 
 ## Agent OTLP 接入示例
 
-Langfuse v3 原生提供 OpenTelemetry OTLP/HTTP（`http/protobuf`）接收端点 `/api/public/otel`。在 Langfuse UI 创建 Project 后获取 Public Key（`pk-lf-...`）与 Secret Key（`sk-lf-...`），先生成 Basic Auth 凭据：
+### 推荐方式：通过 OTel Collector 统一接入
+
+建议所有 Agent（`vm-agent-01` 及局域网开发终端）将 OTLP/HTTP（`http/protobuf`）数据统一发送至 `lxc-monitor-01` 上的 OTel Collector（`http://192.168.5.22:4318`），以同时获得**噪声 Span 过滤**（`filter/noise`）与 **Prometheus `spanmetrics` / Exemplars 指标生成**能力，再由 Collector 转发至 Langfuse（Collector 侧通过 `LANGFUSE_OTLP_AUTH` 注入 Basic Auth）：
+
+```bash
+export OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://192.168.5.22:4318"
+```
+
+### 直连兜底（Direct Fallback）：直连 Langfuse
+
+当 OTel Collector 不可用或需要绕过 Collector 调试时，可直接发送到 Langfuse v3 原生 OTLP/HTTP（`http/protobuf`）端点 `/api/public/otel`。在 Langfuse UI 创建 Project 后获取 Public Key（`pk-lf-...`）与 Secret Key（`sk-lf-...`），先生成 Basic Auth 凭据：
 
 ```bash
 AUTH_TOKEN=$(echo -n "pk-lf-xxxxxxxx:sk-lf-xxxxxxxx" | base64 -w0)
@@ -57,7 +68,7 @@ export OTEL_EXPORTER_OTLP_ENDPOINT="http://192.168.5.27:3000/api/public/otel"
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic ${AUTH_TOKEN}"
 ```
 
-如使用 Python OpenTelemetry / Langfuse SDK，同样支持直接配置上述 OTLP 端点与 Basic Auth Header（`pk-lf-...:sk-lf-...`）。
+如使用 Python OpenTelemetry / Langfuse SDK，同样优先指向 `http://192.168.5.22:4318`，必要时可回退至上述直连端点与 Basic Auth Header（`pk-lf-...:sk-lf-...`）。
 
 ## 配置与状态
 
