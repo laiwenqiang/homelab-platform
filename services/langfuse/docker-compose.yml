@@ -34,7 +34,7 @@ x-langfuse-common-env: &langfuse-env
 
 services:
   langfuse-web:
-    image: docker.langfuse.com/langfuse/langfuse:3
+    image: docker.langfuse.com/langfuse/langfuse:4
     container_name: langfuse-web
     depends_on:
       postgres:
@@ -65,7 +65,7 @@ services:
       - langfuse
 
   langfuse-worker:
-    image: docker.langfuse.com/langfuse/langfuse-worker:3
+    image: docker.langfuse.com/langfuse/langfuse-worker:4
     container_name: langfuse-worker
     depends_on:
       langfuse-web:
@@ -115,7 +115,7 @@ services:
       - langfuse
 
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:25.5.2
+    image: docker.io/clickhouse/clickhouse-server:25.12
     container_name: langfuse-clickhouse
     user: "101:101"
     environment:

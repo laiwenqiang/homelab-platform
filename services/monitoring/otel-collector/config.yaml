@@ -12,6 +12,34 @@ processors:
   batch:
     send_batch_size: 256
     timeout: 2s
+  filter/noise:
+    error_mode: ignore
+    traces:
+      span:
+        - 'name == "fs.get_metadata"'
+        - 'name == "fs.read_file"'
+        - 'name == "auth"'
+        - 'name == "getAuthStatus"'
+        - 'name == "model/list"'
+        - 'name == "get_model_info"'
+        - 'name == "account/read"'
+        - 'name == "account/rateLimits/read"'
+        - 'name == "initialize"'
+        - 'name == "config/read"'
+        - 'name == "configRequirements/read"'
+        - 'name == "skills/list"'
+        - 'name == "environments.snapshot"'
+        - 'name == "thread/unsubscribe"'
+        - 'name == "thread/items/list"'
+        - 'name == "session.flush_rollout"'
+        - 'name == "mcp.catalog.read_snapshot"'
+        - 'name == "mcp.runtime.prewarm"'
+        - 'name == "transport_worker"'
+        - 'name == "recommended_plugins_mode_for_config"'
+        - 'name == "plugins_for_config"'
+        - 'name == "app_server.serialized_request_queue"'
+        - 'name == "persist_rollout_items"'
+        - 'name == "realtime_conversation.running_state"'
 
 connectors:
   spanmetrics:
@@ -39,7 +67,7 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter, filter/noise, batch]
       exporters: [otlphttp/langfuse, spanmetrics]
     metrics:
       receivers: [otlp, spanmetrics]
