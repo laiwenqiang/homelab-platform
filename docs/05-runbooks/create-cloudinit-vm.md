@@ -142,6 +142,45 @@ qm destroy <vmid> --purge 1
 
 不要让脚本自动执行 destroy；VM 删除必须由操作者显式确认。
 
+## 修改已有 Cloud-Init VM 网络配置
+
+### 核心原则（防重启还原）
+
+修改 Cloud-Init VM 的 IP / 网关 / DNS 时，必须同时修改 PVE 侧 Cloud-Init 配置与 VM 内部 netplan。只修改 VM 内部配置时，VM 重启后 Cloud-Init 会读取 NoCloud 配置盘，并将网络还原为 PVE 侧旧值。例如 2026-12-29，`vm-agent-01` 在 PVE 重启后被还原回 `192.168.5.1`。
+
+### 标准修改步骤
+
+1. 在 PVE 宿主机更新 Cloud-Init 配置，并核对结果：
+
+   ```bash
+   qm set <VMID> --ipconfig0 ip=<IP/CIDR>,gw=<GW> --nameserver <DNS>
+   qm config <VMID> | grep -E 'ipconfig0|nameserver'
+   ```
+
+2. 在 VM 内先备份 `/etc/netplan/50-cloud-init.yaml`，再同步更新该文件中的地址、网关和 DNS，然后应用并刷新缓存：
+
+   ```bash
+   sudo cp /etc/netplan/50-cloud-init.yaml /tmp/50-cloud-init.yaml.bak
+   sudoedit /etc/netplan/50-cloud-init.yaml
+   sudo netplan apply && sudo resolvectl flush-caches
+   ```
+
+### 验收与回滚
+
+核对路由、DNS 状态及连通性：
+
+```bash
+ip route
+resolvectl status
+ping -c 3 <GW>
+```
+
+回滚时同样同步恢复 PVE 侧 `qm set` 配置与 VM 内 `/etc/netplan/50-cloud-init.yaml`，再应用 netplan。
+
+### IPv6 说明
+
+PVE `ipconfig0` 仅配置静态 IPv4 时，`systemd-networkd` 会将 `accept_ra` 置为 `0`，VM 不会自动获取公网 IPv6；如需 IPv6，需显式配置。
+
 ## 与项目文档的关系
 
 - 设计决策：`docs/06-decisions/adr-0003-cloud-init-vm-template.md`

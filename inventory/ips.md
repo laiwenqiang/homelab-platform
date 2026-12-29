@@ -51,7 +51,7 @@
 | 服务 | IP | 说明 |
 |------|----------|------|
 | AI 模型 | 192.168.5.80 | Ollama |
-| AI Agent | 192.168.5.81 | Agent（vm-agent-01） |
+| AI Agent | 192.168.5.81 | Agent（vm-agent-01，VMID 1081）；默认网关与 DNS 指向 192.168.5.30（vm-openwrt-01 OpenClash 旁路由） |
 
 ---
 
