@@ -39,6 +39,7 @@
 ### 7. Git & PR Delivery
 - Deliver repository changes on a feature branch: commit, push to remote, and open a Pull Request by default (do not stop at a local-only commit unless the user explicitly asks not to push/open a PR)
 - Never push directly to `main`
+- For any HomeLab troubleshooting, runtime config change, or service/network adjustment: record the change in the corresponding repo files (`services/`, `inventory/`, `docs/`, or runbooks) without committing any secrets, and open a Pull Request by default
 
 ## Task Management
 
