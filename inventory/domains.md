@@ -9,6 +9,7 @@
 - `https://grafana.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.22:3000`（Grafana）
 - `https://adguard.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.26:80`（AdGuard Home）
 - `https://wrt.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.30:80`（OpenWrt）
+- `https://clash.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.30:9090`（OpenClash 控制面板：Zashboard / MetaCubeXD 与 Clash API）
 - `https://langfuse.home.0xlion.com` -> `192.168.5.21` -> `192.168.5.27:3000`（Langfuse）
 
 ## 内网域名（Legacy / Local DNS）
