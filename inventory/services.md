@@ -14,4 +14,4 @@
 | k3s (GitOps) | vm-k8s-01 (lab) | kubeadm/k3s | PV | yes | argocd.lab.home | 规划中/未启用 |
 | Agent | vm-agent-01 (ai) | systemd/docker | volume | yes | agent.ai.home | 运行中 |
 | Ollama | vm-model-01 (ai, 可选) | systemd | volume | — | llm.ai.home | 按需 |
-| OpenWrt | vm-openwrt-01 (tools) | — | — | — | https://wrt.home.0xlion.com | 运行中 |
+| OpenWrt | vm-openwrt-01 (tools) | — | — | — | https://wrt.home.0xlion.com（OpenClash 面板：https://clash.home.0xlion.com） | 运行中 |

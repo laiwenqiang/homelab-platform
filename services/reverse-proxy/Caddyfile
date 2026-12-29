@@ -35,6 +35,12 @@ home.0xlion.com {
 		reverse_proxy 192.168.5.30:80
 	}
 
+	@clash host clash.home.0xlion.com
+	handle @clash {
+		# OpenClash 控制面板与 API（Zashboard / MetaCubeXD），Caddy 原生支持 WebSocket 升级
+		reverse_proxy 192.168.5.30:9090
+	}
+
 	@langfuse host langfuse.home.0xlion.com
 	handle @langfuse {
 		reverse_proxy 192.168.5.27:3000
