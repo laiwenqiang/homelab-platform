@@ -5,8 +5,19 @@
     <mark_cache_size>134217728</mark_cache_size>
     <uncompressed_cache_size>0</uncompressed_cache_size>
 
-    <!-- Disable noisy system log tables to conserve RAM and disk I/O -->
-    <query_log remove="1"/>
+    <!-- Keep minimal query_log (required by Langfuse v4 worker/migrations) with 1-day TTL -->
+    <query_log>
+        <database>system</database>
+        <table>query_log</table>
+        <partition_by>toYYYYMM(event_date)</partition_by>
+        <ttl>event_date + INTERVAL 1 DAY DELETE</ttl>
+        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        <max_size_rows>1048576</max_size_rows>
+        <reserved_size_rows>8192</reserved_size_rows>
+        <buffer_size_rows_flush_threshold>524288</buffer_size_rows_flush_threshold>
+    </query_log>
+
+    <!-- Disable other noisy system log tables to conserve RAM and disk I/O -->
     <query_thread_log remove="1"/>
     <trace_log remove="1"/>
     <metric_log remove="1"/>
