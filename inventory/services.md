@@ -15,3 +15,5 @@
 | Agent | vm-agent-01 (ai) | systemd/docker | volume | yes | agent.ai.home | 运行中 |
 | Ollama | vm-model-01 (ai, 可选) | systemd | volume | — | llm.ai.home | 按需 |
 | OpenWrt | vm-openwrt-01 (tools) | — | — | — | https://wrt.home.0xlion.com（OpenClash 面板：https://clash.home.0xlion.com） | 运行中 |
+| macOS GUI Runner (`gui-run`) | mac (192.168.5.11, MacBook Pro) | LaunchAgent (`com.laiwenqiang.agent-gui-runner`, Aqua) | `~/Library/Application Support/agent-gui-runner/` | — | `docs/05-runbooks/macos-gui-runner.md` |
+| FluentRead Auto-Update & Re-Sign | mac (192.168.5.11, MacBook Pro) | LaunchAgent (`com.laiwenqiang.fluentread-resign`, daily 22:00, auto-update + 5d re-sign) | `~/Library/Application Support/agent-gui-runner/state/` | — | `docs/05-runbooks/macos-gui-runner.md` |
